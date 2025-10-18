@@ -39,10 +39,21 @@ app.post('/messages', (req, res) => {
 })
 
 app.put('/messages', (req, res) => {
+  let thumbLogic //added variable for thumbLogic
+  // if( req.body.thumbDown){
+  if(Object.keys(req.body)[2] == 'thumbDown'){//previous version didnt work, changed to object.keys
+    thumbLogic = req.body.thumbDown -1
+    //conditional for the put for thumbUp and thumbDown
+  // }else if (req.body.thumbUp){
+  }else if(Object.keys(req.body)[2]=='thumbUp'){//previous version didnt work, changed to object.keys
+    thumbLogic =req.body.thumbUp +1 //plus 1 for thumb up in dom
+  }
   db.collection('messages')
   .findOneAndUpdate({name: req.body.name, msg: req.body.msg}, {
     $set: {
-      thumbUp:req.body.thumbUp + 1
+      // thumbUp:req.body.thumbUp + 1
+      //changing previous line by commenting it out
+      thumbUp : thumbLogic
     }
   }, {
     sort: {_id: -1},
@@ -59,3 +70,5 @@ app.delete('/messages', (req, res) => {
     res.send('Message deleted!')
   })
 })
+
+//working with team at house hayden lead by Justin
