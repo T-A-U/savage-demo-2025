@@ -21,7 +21,7 @@ app.listen(3000, () => {
 app.set('view engine', 'ejs')
 app.use(bodyParser.urlencoded({extended: true}))
 app.use(bodyParser.json())
-app.use(express.static('public'))
+app.use(express.static('public')) // what we put in the public folder we don't need  route it, this line handles it.
 
 app.get('/', (req, res) => {
   db.collection('messages').find().toArray((err, result) => {
